@@ -1320,6 +1320,9 @@
             <h1>🎯 Transposition en AMC</h1>
             <p>Méthodologie complète et exercices d'entraînement pour l'épreuve du Baccalauréat</p>
             <span class="grade-badge">Spécialité AMC - Terminale</span>
+            <div style="margin-top: 1rem; padding: 0.8rem 1.2rem; background: rgba(255, 255, 255, 0.15); border-radius: 10px; font-size: 0.9rem; display: inline-block;">
+                💾 <strong>Sauvegarde automatique activée</strong> - Vos réponses sont conservées dans votre navigateur
+            </div>
         </header>
 
         <nav>
@@ -2386,6 +2389,92 @@
     </div>
 
     <script>
+        // Système de sauvegarde automatique dans le navigateur
+        const STORAGE_KEY = 'amc_transposition_responses';
+        
+        // Charger les réponses sauvegardées au démarrage
+        function loadSavedResponses() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const responses = JSON.parse(saved);
+                    Object.keys(responses).forEach(textareaId => {
+                        const textarea = document.getElementById(textareaId);
+                        if (textarea && responses[textareaId]) {
+                            textarea.value = responses[textareaId];
+                        }
+                    });
+                    console.log('✅ Réponses restaurées depuis la sauvegarde');
+                }
+            } catch (e) {
+                console.error('Erreur lors du chargement des réponses:', e);
+            }
+        }
+        
+        // Sauvegarder une réponse
+        function saveResponse(textareaId, value) {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const responses = saved ? JSON.parse(saved) : {};
+                responses[textareaId] = value;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+            } catch (e) {
+                console.error('Erreur lors de la sauvegarde:', e);
+            }
+        }
+        
+        // Supprimer une réponse spécifique
+        function deleteSavedResponse(textareaId) {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const responses = JSON.parse(saved);
+                    delete responses[textareaId];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(responses));
+                }
+            } catch (e) {
+                console.error('Erreur lors de la suppression:', e);
+            }
+        }
+        
+        // Effacer toutes les réponses sauvegardées
+        function clearAllResponses() {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir effacer TOUTES vos réponses sauvegardées ?\n\nCette action est irréversible.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                document.querySelectorAll('textarea').forEach(textarea => {
+                    textarea.value = '';
+                });
+                alert('✅ Toutes vos réponses ont été effacées !');
+            }
+        }
+        
+        // Attacher l'auto-save à tous les textareas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger les réponses sauvegardées
+            loadSavedResponses();
+            
+            // Attacher l'événement de sauvegarde automatique
+            document.querySelectorAll('textarea').forEach(textarea => {
+                // Sauvegarder à chaque modification (avec délai pour éviter trop de sauvegardes)
+                let saveTimeout;
+                textarea.addEventListener('input', function() {
+                    clearTimeout(saveTimeout);
+                    saveTimeout = setTimeout(() => {
+                        saveResponse(this.id, this.value);
+                    }, 1000); // Sauvegarde 1 seconde après la dernière frappe
+                });
+            });
+            
+            // Ajouter un bouton "Effacer toutes mes réponses" en haut de page
+            const header = document.querySelector('header');
+            const clearButton = document.createElement('button');
+            clearButton.innerHTML = '🗑️ Effacer toutes mes réponses';
+            clearButton.className = 'btn-reset';
+            clearButton.style.cssText = 'position: absolute; top: 1rem; right: 2rem; padding: 0.6rem 1.2rem; font-size: 0.9rem; z-index: 10;';
+            clearButton.onclick = clearAllResponses;
+            header.appendChild(clearButton);
+        });
+        
         // Navigation active
         document.querySelectorAll('nav a').forEach(link => {
             link.addEventListener('click', function(e) {
@@ -2482,8 +2571,10 @@
         // Réinitialiser
         function resetAnswer(textareaId, correctionId) {
             if (confirm('⚠️ Êtes-vous sûr de vouloir effacer votre réponse ?')) {
-                document.getElementById(textareaId).value = '';
+                const textarea = document.getElementById(textareaId);
+                textarea.value = '';
                 document.getElementById(correctionId).classList.remove('show');
+                deleteSavedResponse(textareaId); // Supprimer aussi de la sauvegarde
             }
         }
 
