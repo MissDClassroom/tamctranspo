@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transposition AMC - Méthodologie & Entraînement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a4d6d;
+            --secondary-color: #e85d4a;
+            --accent-color: #f7a072;
+            --background: #fefefe;
+            --text-dark: #2a2a2a;
+            --text-light: #5a5a5a;
+            --border-color: #d4d4d4;
+            --success-color: #2d7a4e;
+            --warning-color: #d97706;
+            --info-bg: #f0f7ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--background);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2d5f7a 100%);
+            color: white;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        nav {
+            background: white;
+            border-bottom: 3px solid var(--accent-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            background: rgba(26, 77, 109, 0.05);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        main {
+            padding: 2.5rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+        }
+
+        .info-box {
+            background: var(--info-bg);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-box strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: #fff9f0;
+            border-left: 5px solid var(--warning-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .warning-box strong {
+            color: var(--warning-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid var(--success-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .grading-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .grading-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .grading-table tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .grading-table tr:hover {
+            background: var(--info-bg);
+            transition: background 0.3s ease;
+        }
+
+        .steps-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding: 1.5rem 1.5rem 1.5rem 4.5rem;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .steps-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 1rem;
+            top: 1.5rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .exercise-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .exercise-level {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .level-debutant {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .level-intermediaire {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .level-avance {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .source-text {
+            background: #f8fafc;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .source-text::before {
+            content: "📰 Texte source";
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: white;
+            padding: 0 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+        }
+
+        .source-meta {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .word-count {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 77, 109, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #2d5f7a);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 77, 109, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #d14d3a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(232, 93, 74, 0.3);
+        }
+
+        .btn-reset {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #4b5563;
+        }
+
+        .correction-panel {
+            background: #f0fdf4;
+            border: 2px solid var(--success-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .correction-panel.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .correction-title {
+            font-size: 1.2rem;
+            color: var(--success-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tips-section h3 {
+            color: #92400e;
+            margin-top: 0;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .tips-list li::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            main {
+                padding: 1.5rem;
+            }
+
+            .exercise-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Styles pour la section Méthodologie */
+        .methodo-container {
+            margin: 2rem 0;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            border-left: 5px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .highlight-card {
+            border-left-color: var(--secondary-color);
+            background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+        }
+
+        .step-number {
+            position: absolute;
+            left: -15px;
+            top: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), #2d5f7a);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(26, 77, 109, 0.3);
+        }
+
+        .highlight-card .step-number {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .step-content {
+            margin-left: 2rem;
+        }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .step-header h4 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 0;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .step-time {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .step-description {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .step-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            background: #f0f9ff;
+            transform: translateX(5px);
+        }
+
+        .detail-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-item p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .structure-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .structure-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .structure-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-item {
+            border-left: 5px solid #3b82f6;
+        }
+
+        .dev-item {
+            border-left: 5px solid #8b5cf6;
+        }
+
+        .concl-item {
+            border-left: 5px solid #ec4899;
+        }
+
+        .structure-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .structure-number {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .structure-header h5 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .structure-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .structure-item ul li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .structure-item ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .structure-example {
+            background: #eff6ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .structure-example strong {
+            color: #1e40af;
+        }
+
+        .structure-tip {
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            border-left: 3px solid #f59e0b;
+            color: #78350f;
+        }
+
+        .timing-recap {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .timing-recap h4 {
+            text-align: center;
+            color: var(--success-color);
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .timing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .timing-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .timing-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .timing-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timing-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .timing-total {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--success-color), #16a34a);
+        }
+
+        .timing-total .timing-value {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .timing-total .timing-label {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .step-content {
+                margin-left: 0;
+            }
+
+            .step-number {
+                position: static;
+                margin: 0 auto 1rem auto;
+            }
+
+            .timing-total {
+                grid-column: span 1;
+            }
+        }
+
+        /* Nouveaux styles pour la section Conseils */
+        .conseils-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .conseil-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .conseil-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .success-card {
+            border-top: 5px solid var(--success-color);
+        }
+
+        .warning-card {
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .conseil-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .conseil-card h3 {
+            text-align: center;
+            color: var(--primary-color);
+            margin: 0 0 1.5rem 0;
+            font-size: 1.4rem;
+            border: none;
+            padding: 0;
+        }
+
+        .conseil-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .conseil-list li {
+            padding: 1rem;
+            margin: 0.8rem 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid var(--success-color);
+            transition: all 0.3s ease;
+        }
+
+        .danger-list li {
+            border-left-color: var(--secondary-color);
+        }
+
+        .conseil-list li:hover {
+            background: #f0f9ff;
+            transform: translateX(5px);
+        }
+
+        .conseil-title {
+            display: block;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
+        }
+
+        .conseil-desc {
+            display: block;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .reformulation-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .reformulation-section h3 {
+            color: var(--primary-color);
+            margin: 0 0 1rem 0;
+            font-size: 1.6rem;
+            border: none;
+        }
+
+        .intro-text {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .reformulation-examples {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .reform-example {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .reform-example:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            transform: translateX(5px);
+        }
+
+        .reform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .lang-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .en-badge {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .fr-badge {
+            background: #fce7f3;
+            color: #9f1239;
+        }
+
+        .reform-arrow {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .reform-content {
+            margin: 1rem 0;
+        }
+
+        .original-text {
+            font-style: italic;
+            color: #1e40af;
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            background: #eff6ff;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .reformed-text {
+            font-weight: 500;
+            color: #9f1239;
+            padding: 0.8rem;
+            background: #fdf2f8;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .reform-note {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: #fef3c7;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #78350f;
+        }
+
+        .astuce-finale {
+            display: flex;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            align-items: flex-start;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .astuce-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .astuce-content h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4rem;
+            color: #92400e;
+            margin: 0 0 0.8rem 0;
+        }
+
+        .astuce-content p {
+            color: #78350f;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .conseils-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .astuce-finale {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Styles pour la section Pour aller plus loin */
+        .aller-plus-loin {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 3px solid #a855f7;
+        }
+
+        .aller-plus-loin h3 {
+            color: #7c3aed;
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 0 0 1rem 0;
+            border: none;
+        }
+
+        .aller-plus-loin .intro-text {
+            text-align: center;
+            color: #6b21a8;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .linguistic-exercises {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .ling-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid #a855f7;
+        }
+
+        .ling-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
+        }
+
+        .ling-icon {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .ling-card h4 {
+            color: #7c3aed;
+            font-size: 1.2rem;
+            margin: 0 0 1rem 0;
+            text-align: center;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .ling-card > p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .ling-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .ling-card ul li {
+            padding: 0.6rem 0 0.6rem 1.8rem;
+            position: relative;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .ling-card ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #a855f7;
+            font-weight: bold;
+        }
+
+        .ling-sources, .ling-tip, .ling-download {
+            background: #faf5ff;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            border-left: 3px solid #a855f7;
+        }
+
+        .ling-sources strong, .ling-tip strong, .ling-download strong {
+            color: #7c3aed;
+        }
+
+        .ling-example {
+            background: #f0fdf4;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            border-left: 3px solid #16a34a;
+            line-height: 1.8;
+        }
+
+        .ling-example strong {
+            color: #15803d;
+        }
+
+        .ling-example em {
+            color: #1e40af;
+            font-weight: 500;
+        }
+
+        .progression-tracker {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .progression-tracker h4 {
+            color: #7c3aed;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .progression-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .prog-item {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9d5ff;
+            transition: all 0.3s ease;
+        }
+
+        .prog-item:hover {
+            border-color: #a855f7;
+            transform: scale(1.05);
+        }
+
+        .prog-frequency {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 0.5rem;
+        }
+
+        .prog-activity {
+            font-size: 0.9rem;
+            color: #6b21a8;
+        }
+
+        .progression-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6b21a8;
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .aller-plus-loin {
+                padding: 2rem 1.5rem;
+            }
+
+            .linguistic-exercises {
+                grid-template-columns: 1fr;
+            }
+
+            .progression-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Styles pour les training-box */
+        .training-box {
+            background: #f0f9ff;
+            border: 2px solid #0284c7;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .training-box strong {
+            color: #0369a1;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .training-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Transposition en AMC</h1>
+            <p>Méthodologie complète et exercices d'entraînement pour l'épreuve du Baccalauréat</p>
+            <span class="grade-badge">Spécialité AMC - Terminale</span>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#epreuve" class="active">L'Épreuve</a></li>
+                <li><a href="#methode">Méthodologie</a></li>
+                <li><a href="#conseils">Conseils</a></li>
+                <li><a href="#exercices">Exercices</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- Section 1: L'Épreuve -->
+            <section id="epreuve">
+                <h2>📋 Comprendre l'épreuve écrite d'AMC</h2>
+                
+                <div class="info-box">
+                    <strong>Structure de l'épreuve (3h30 - coefficient 16)</strong>
+                    <p>L'épreuve écrite de spécialité AMC se compose de deux parties complémentaires :</p>
+                </div>
+
+                <div class="stats-display">
+                    <div class="stat-card">
+                        <div class="stat-value">16</div>
+                        <div class="stat-label">Points<br>Synthèse</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Points<br>Transposition</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">30-45</div>
+                        <div class="stat-label">Minutes<br>Conseillées</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">⅓</div>
+                        <div class="stat-label">Longueur<br>du texte source</div>
+                    </div>
+                </div>
+
+                <h3>🎯 Qu'est-ce que la transposition ?</h3>
+                <p>La transposition (aussi appelée <strong>"compte-rendu en français"</strong>) est un exercice de <strong>médiation linguistique</strong>. Il ne s'agit PAS d'une traduction mot à mot, mais d'un exercice qui évalue votre capacité à :</p>
+
+                <ul class="steps-list">
+                    <li><strong>Identifier</strong> les idées principales d'un texte anglais (et les distinguer des détails secondaires)</li>
+                    <li><strong>Comprendre</strong> en profondeur ces idées et leur articulation logique</li>
+                    <li><strong>Reformuler</strong> ces idées dans un français clair, correct et naturel</li>
+                    <li><strong>Structurer</strong> votre compte-rendu de manière cohérente avec des connecteurs logiques</li>
+                </ul>
+
+                <h3>📊 Grille d'évaluation CECRL</h3>
+                <p>Le correcteur sélectionne d'abord un palier CECRL, puis attribue une note sur ce palier :</p>
+
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Niveau CECRL</th>
+                            <th>Description</th>
+                            <th>Points attribués</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>C1</strong></td>
+                            <td>Peut rendre compte de l'essentiel des idées de manière claire, bien structurée</td>
+                            <td>18 - 19 - 20</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B2</strong></td>
+                            <td>Peut rendre compte de l'essentiel du contenu de manière cohérente</td>
+                            <td>13 - 14 - 15 - 16 - 17</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B1</strong></td>
+                            <td>Peut rendre compte des points principaux, même si la présentation comporte des maladresses</td>
+                            <td>8 - 9 - 10 - 11 - 12</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A2</strong></td>
+                            <td>Peut prélever des informations et en rendre compte</td>
+                            <td>3 - 4 - 5 - 6 - 7</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A1</strong></td>
+                            <td>Peut rendre compte de quelques informations</td>
+                            <td>1 - 2</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>💡 Bon à savoir</strong>
+                    <p>Bien que la transposition ne représente que 4 points sur 20, ces points peuvent faire la différence pour arrondir votre note de synthèse et améliorer votre résultat final !</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Méthodologie -->
+            <section id="methode">
+                <h2>🔍 Méthodologie de la transposition</h2>
+
+                <div class="info-box" style="background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-left-color: #ea580c;">
+                    <strong>⚠️ Important : Transposition OU Traduction</strong>
+                    <p>En AMC, l'épreuve peut proposer <strong>soit une transposition</strong> (compte-rendu en français des idées principales), <strong>soit une traduction</strong> (traduction littérale d'un passage d'environ 500 signes). Le sujet précise toujours lequel des deux exercices est demandé. Cette page se concentre sur la <strong>transposition</strong>.</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Conseil préliminaire</strong>
+                    <p>Il est préférable de commencer par la synthèse pour utiliser ce que vous avez fait pour la transposition. Vous aurez ainsi déjà une bonne compréhension du texte et identifié les idées principales.</p>
+                </div>
+
+                <div class="methodo-container">
+                    <h3 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;">Les 5 étapes de la réussite</h3>
+
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h4>Lecture analytique et surlignage</h4>
+                                <span class="step-time">⏱️ 5-10 min</span>
+                            </div>
+                            <p class="step-description">Surlignez ou relisez les parties importantes du texte :</p>
+                            <div class="step-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📌</span>
+                                    <div>
+                                        <strong>Paratexte</strong>
+                                        <p>Auteur, date, source, titre, thème général</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💡</span>
+                                    <div>
+                                        <strong>Idées principales</strong>
+                                        <p>À distinguer clairement de ce qui relève du détail secondaire</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🏷️</span>
+                                    <div>
+                                        <strong>Sous-thèmes</strong>
+                                        <p>Prenez des notes dans la marge pour structurer votre pensée</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h4>Repérage de l'enchaînement logique</h4>
+                                <span class="step-time">⏱️ 3-5 min</span>
+                            </div>
+                            <p class="step-description">Lisez à nouveau et identifiez la structure argumentative :</p>
+                            <div class="step-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">🔗</span>
+                                    <div>
+                                        <strong>Mots de liaison</strong>
+                                        <p>However, moreover, therefore, nevertheless, furthermore...</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">➡️</span>
+                                    <div>
+                                        <strong>Transitions</strong>
+                                        <p>Comment l'auteur passe d'une idée à l'autre</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🎯</span>
+                                    <div>
+                                        <strong>Structure argumentative</strong>
+                                        <p>Thèse, arguments, contre-arguments, exemples, conclusion</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h4>Prise de notes en français</h4>
+                                <span class="step-time">⏱️ 5-8 min</span>
+                            </div>
+                            <p class="step-description">Dernière lecture et constitution de la trame de votre résumé :</p>
+                            <div class="step-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📝</span>
+                                    <div>
+                                        <strong>Notes synthétiques</strong>
+                                        <p>Reformulez déjà les idées en français, ne traduisez pas mot à mot</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🔄</span>
+                                    <div>
+                                        <strong>Réutilisez la synthèse</strong>
+                                        <p>Si vous avez commencé par la synthèse, consultez vos notes</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="warning-box" style="margin-top: 1rem; font-size: 0.95rem;">
+                                <strong>📊 Adaptez-vous au type de texte</strong>
+                                <p>Certains textes se prêtent à une construction « paragraphe par paragraphe ». D'autres suivent une pyramide journalistique (idées principales → détails). Parfois, c'est l'inverse. Comprenez d'abord la structure globale avant de rédiger !</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card highlight-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h4>Rédaction structurée</h4>
+                                <span class="step-time">⏱️ 15-20 min</span>
+                            </div>
+                            <p class="step-description">Rédigez votre transposition selon ce plan en 3 paragraphes :</p>
+                            
+                            <div class="structure-grid">
+                                <div class="structure-item intro-item">
+                                    <div class="structure-header">
+                                        <span class="structure-number">§1</span>
+                                        <h5>INTRODUCTION</h5>
+                                    </div>
+                                    <ul>
+                                        <li>Nature du document (article, éditorial, essai...)</li>
+                                        <li>Source (journal, magazine...)</li>
+                                        <li>Date de publication</li>
+                                        <li>Thème principal en une phrase</li>
+                                    </ul>
+                                    <div class="structure-example">
+                                        <strong>Exemple :</strong> "Cet article du Guardian paru en novembre 2024 examine les conséquences des réseaux sociaux sur la santé mentale des adolescents."
+                                    </div>
+                                </div>
+
+                                <div class="structure-item dev-item">
+                                    <div class="structure-header">
+                                        <span class="structure-number">§2</span>
+                                        <h5>DÉVELOPPEMENT</h5>
+                                    </div>
+                                    <ul>
+                                        <li>Idées principales organisées logiquement</li>
+                                        <li>Utilisation de connecteurs (ainsi, néanmoins, par ailleurs...)</li>
+                                        <li>Reformulation claire et concise</li>
+                                        <li>Arguments sans les exemples détaillés</li>
+                                    </ul>
+                                    <div class="structure-tip">
+                                        💡 <strong>Astuce :</strong> Suivez l'ordre du texte source sauf si un autre ordre est plus logique.
+                                    </div>
+                                </div>
+
+                                <div class="structure-item concl-item">
+                                    <div class="structure-header">
+                                        <span class="structure-number">§3</span>
+                                        <h5>CONCLUSION</h5>
+                                    </div>
+                                    <ul>
+                                        <li>Point de vue ou ton de l'auteur</li>
+                                        <li>Intention/message principal du texte</li>
+                                        <li>Fonction du document (informer, convaincre, alerter...)</li>
+                                    </ul>
+                                    <div class="structure-example">
+                                        <strong>Exemple :</strong> "L'auteur adopte un ton alarmiste pour sensibiliser le lecteur à l'urgence d'agir."
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="success-box" style="margin-top: 1.5rem;">
+                                <strong>✅ Présentation</strong>
+                                <p>Sautez une ligne entre chaque paragraphe pour une meilleure lisibilité.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h4>Relecture et ajustement final</h4>
+                                <span class="step-time">⏱️ 5-7 min</span>
+                            </div>
+                            <p class="step-description">Peaufinez votre travail avec rigueur :</p>
+                            <div class="step-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">🔢</span>
+                                    <div>
+                                        <strong>Comptage des mots</strong>
+                                        <p>Vérifiez que vous êtes à environ ⅓ du texte source (±10%)</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">✏️</span>
+                                    <div>
+                                        <strong>Corrections linguistiques</strong>
+                                        <p>Orthographe, grammaire, syntaxe, ponctuation</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🎯</span>
+                                    <div>
+                                        <strong>Cohérence globale</strong>
+                                        <p>Vérifiez que toutes les idées principales sont présentes</p>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📊</span>
+                                    <div>
+                                        <strong>Inscription du nombre de mots</strong>
+                                        <p>N'oubliez pas de l'indiquer clairement sur votre copie</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timing-recap">
+                    <h4>⏰ Récapitulatif du timing</h4>
+                    <div class="timing-grid">
+                        <div class="timing-item">
+                            <div class="timing-value">5-10 min</div>
+                            <div class="timing-label">Lecture & surlignage</div>
+                        </div>
+                        <div class="timing-item">
+                            <div class="timing-value">3-5 min</div>
+                            <div class="timing-label">Enchaînement logique</div>
+                        </div>
+                        <div class="timing-item">
+                            <div class="timing-value">5-8 min</div>
+                            <div class="timing-label">Notes en français</div>
+                        </div>
+                        <div class="timing-item">
+                            <div class="timing-value">15-20 min</div>
+                            <div class="timing-label">Rédaction</div>
+                        </div>
+                        <div class="timing-item">
+                            <div class="timing-value">5-7 min</div>
+                            <div class="timing-label">Relecture finale</div>
+                        </div>
+                        <div class="timing-item timing-total">
+                            <div class="timing-value">30-45 min</div>
+                            <div class="timing-label">TOTAL</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Conseils -->
+            <section id="conseils">
+                <h2>💡 Conseils et pièges à éviter</h2>
+
+                <div class="conseils-grid">
+                    <div class="conseil-card success-card">
+                        <div class="conseil-icon">✨</div>
+                        <h3>Les clés de la réussite</h3>
+                        <ul class="conseil-list">
+                            <li>
+                                <span class="conseil-title">Concision</span>
+                                <span class="conseil-desc">Visez environ ⅓ du texte source (±10%). Chaque mot compte !</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Reformulation</span>
+                                <span class="conseil-desc">Ne traduisez jamais mot à mot. Réappropriez-vous les idées en français naturel.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Hiérarchisation</span>
+                                <span class="conseil-desc">Distinguez systématiquement les idées principales des exemples et détails.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Connecteurs logiques</span>
+                                <span class="conseil-desc">Structurez avec des liens logiques : ainsi, de plus, néanmoins, par conséquent...</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Français impeccable</span>
+                                <span class="conseil-desc">Soignez orthographe, grammaire et syntaxe. Le correcteur évalue votre maîtrise !</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Présentation claire</span>
+                                <span class="conseil-desc">Structurez en 3 paragraphes distincts avec des sauts de ligne visibles.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="conseil-card warning-card">
+                        <div class="conseil-icon">🚫</div>
+                        <h3>Pièges à éviter</h3>
+                        <ul class="conseil-list danger-list">
+                            <li>
+                                <span class="conseil-title">Traduction littérale</span>
+                                <span class="conseil-desc">Ne calquez jamais les structures syntaxiques anglaises en français.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Opinions personnelles</span>
+                                <span class="conseil-desc">Restez fidèle au texte source. Ne commentez pas, ne jugez pas.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Sur-interprétation</span>
+                                <span class="conseil-desc">Ne tirez pas de conclusions qui ne sont pas explicites dans le texte.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Omissions importantes</span>
+                                <span class="conseil-desc">Vérifiez que toutes les idées principales sont présentes.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Longueur non respectée</span>
+                                <span class="conseil-desc">Comptez vos mots régulièrement pendant la rédaction.</span>
+                            </li>
+                            <li>
+                                <span class="conseil-title">Excès de détails</span>
+                                <span class="conseil-desc">Concentrez-vous sur les idées majeures, pas les exemples illustratifs.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reformulation-section">
+                    <h3>🎯 Maîtriser l'art de la reformulation</h3>
+                    <p class="intro-text">La reformulation est au cœur de l'exercice. Voici des exemples concrets pour vous guider :</p>
+                    
+                    <div class="reformulation-examples">
+                        <div class="reform-example">
+                            <div class="reform-header">
+                                <span class="lang-badge en-badge">🇬🇧 EN</span>
+                                <span class="reform-arrow">→</span>
+                                <span class="lang-badge fr-badge">🇫🇷 FR</span>
+                            </div>
+                            <div class="reform-content">
+                                <p class="original-text">"The advent of social media has revolutionized communication."</p>
+                                <p class="reformed-text">"L'émergence des réseaux sociaux a profondément transformé les modes de communication."</p>
+                            </div>
+                            <div class="reform-note">
+                                💡 <strong>Technique :</strong> "advent" → "émergence" / "revolutionized" → "profondément transformé"
+                            </div>
+                        </div>
+
+                        <div class="reform-example">
+                            <div class="reform-header">
+                                <span class="lang-badge en-badge">🇬🇧 EN</span>
+                                <span class="reform-arrow">→</span>
+                                <span class="lang-badge fr-badge">🇫🇷 FR</span>
+                            </div>
+                            <div class="reform-content">
+                                <p class="original-text">"Climate change poses an unprecedented threat to biodiversity."</p>
+                                <p class="reformed-text">"Le dérèglement climatique représente un danger sans précédent pour la diversité biologique."</p>
+                            </div>
+                            <div class="reform-note">
+                                💡 <strong>Technique :</strong> Vocabulaire précis et académique maintenu
+                            </div>
+                        </div>
+
+                        <div class="reform-example">
+                            <div class="reform-header">
+                                <span class="lang-badge en-badge">🇬🇧 EN</span>
+                                <span class="reform-arrow">→</span>
+                                <span class="lang-badge fr-badge">🇫🇷 FR</span>
+                            </div>
+                            <div class="reform-content">
+                                <p class="original-text">"The study yielded surprising results that challenge conventional wisdom."</p>
+                                <p class="reformed-text">"Cette recherche a révélé des conclusions inattendues remettant en cause les idées reçues."</p>
+                            </div>
+                            <div class="reform-note">
+                                💡 <strong>Technique :</strong> Condensation + reformulation ("conventional wisdom" → "idées reçues")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Exercices -->
+            <section id="exercices">
+                <h2>📝 Exercices d'entraînement</h2>
+
+                <!-- Mini-exercices de reformulation -->
+                <div class="tips-section" style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);">
+                    <h3>🎯 Mini-exercices : Reformulation et adaptation</h3>
+                    <p style="margin-bottom: 1.5rem;">Avant de vous lancer dans les exercices complets, entraînez-vous à reformuler ces phrases en bon français. <strong>Adaptez-vous au niveau de langue</strong> (soutenu, courant, journalistique) et <strong>restez fidèle au sens</strong> sans ajouter votre opinion personnelle.</p>
+
+                    <div class="exercise-card" style="border-top-color: #0284c7;">
+                        <h4 style="color: #0284c7; margin-bottom: 1rem;">Exercice A : Reformulation neutre (niveau courant)</h4>
+                        <div class="info-box" style="background: #f0f9ff;">
+                            <strong>📖 Phrases à reformuler :</strong>
+                            <ol style="margin-top: 1rem; margin-left: 1.5rem;">
+                                <li style="margin: 0.8rem 0;"><em>"The government's new policy has sparked fierce debate among economists."</em></li>
+                                <li style="margin: 0.8rem 0;"><em>"Social media platforms are struggling to combat the spread of misinformation."</em></li>
+                                <li style="margin: 0.8rem 0;"><em>"The study revealed that remote work has both advantages and drawbacks."</em></li>
+                            </ol>
+                        </div>
+                        <textarea id="reformA" placeholder="Reformulez ces trois phrases en français..." style="min-height: 120px;"></textarea>
+                        <div class="button-group">
+                            <button class="btn-secondary" onclick="showReformCorrection('reformCorrectionA')">✅ Voir les propositions</button>
+                        </div>
+                        <div id="reformCorrectionA" class="correction-panel">
+                            <div class="correction-title">✅ Propositions de reformulation</div>
+                            <ol style="margin-left: 1.5rem;">
+                                <li style="margin: 1rem 0;"><strong>Phrase 1 :</strong> "La nouvelle politique gouvernementale suscite un vif débat parmi les économistes." <em>(Éviter "a déclenché" qui ajoute une connotation de violence)</em></li>
+                                <li style="margin: 1rem 0;"><strong>Phrase 2 :</strong> "Les plateformes de réseaux sociaux peinent à endiguer la diffusion de fausses informations." <em>(Vocabulaire journalistique : "peinent à", "endiguer")</em></li>
+                                <li style="margin: 1rem 0;"><strong>Phrase 3 :</strong> "L'étude a mis en évidence les avantages et les inconvénients du télétravail." <em>(Reformulation concise, neutre et factuelle)</em></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" style="border-top-color: #0284c7; margin-top: 1.5rem;">
+                        <h4 style="color: #0284c7; margin-bottom: 1rem;">Exercice B : Adaptation au registre soutenu</h4>
+                        <div class="info-box" style="background: #f0f9ff;">
+                            <strong>📖 Phrases à reformuler (registre éditorial) :</strong>
+                            <ol style="margin-top: 1rem; margin-left: 1.5rem;">
+                                <li style="margin: 0.8rem 0;"><em>"Climate change is arguably the most pressing challenge of our time."</em></li>
+                                <li style="margin: 0.8rem 0;"><em>"Critics argue that the measures don't go far enough to address the crisis."</em></li>
+                                <li style="margin: 0.8rem 0;"><em>"The tech giant faces mounting pressure from regulators worldwide."</em></li>
+                            </ol>
+                        </div>
+                        <textarea id="reformB" placeholder="Reformulez ces trois phrases dans un registre soutenu..." style="min-height: 120px;"></textarea>
+                        <div class="button-group">
+                            <button class="btn-secondary" onclick="showReformCorrection('reformCorrectionB')">✅ Voir les propositions</button>
+                        </div>
+                        <div id="reformCorrectionB" class="correction-panel">
+                            <div class="correction-title">✅ Propositions de reformulation (registre soutenu)</div>
+                            <ol style="margin-left: 1.5rem;">
+                                <li style="margin: 1rem 0;"><strong>Phrase 1 :</strong> "Le dérèglement climatique constitue sans doute le défi le plus urgent de notre époque." <em>(Vocabulaire soutenu : "constitue", "époque")</em></li>
+                                <li style="margin: 1rem 0;"><strong>Phrase 2 :</strong> "Selon les détracteurs, ces dispositions demeurent insuffisantes pour remédier à la crise." <em>(Structures élégantes : "selon", "demeurent", "remédier à")</em></li>
+                                <li style="margin: 1rem 0;"><strong>Phrase 3 :</strong> "Le géant technologique est confronté à une pression croissante de la part des autorités réglementaires du monde entier." <em>(Forme passive + vocabulaire précis)</em></li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="exercise-card" style="border-top-color: #0284c7; margin-top: 1.5rem;">
+                        <h4 style="color: #0284c7; margin-bottom: 1rem;">Exercice C : Condensation sans dénaturation</h4>
+                        <div class="warning-box">
+                            <strong>⚠️ Attention !</strong> Ici, vous devez <strong>condenser</strong> en gardant l'essentiel. Ne changez pas la perspective ni n'ajoutez d'opinion.
+                        </div>
+                        <div class="info-box" style="background: #f0f9ff;">
+                            <strong>📖 Passages à condenser :</strong>
+                            <ol style="margin-top: 1rem; margin-left: 1.5rem;">
+                                <li style="margin: 0.8rem 0;"><em>"The report, published yesterday by the World Health Organization, highlights the urgent need for coordinated international action to address the growing threat of antimicrobial resistance, which could potentially lead to millions of deaths annually if left unchecked."</em><br><span style="color: #0284c7; font-size: 0.9rem;">→ Condensez en environ 15-20 mots</span></li>
+                                <li style="margin: 0.8rem 0;"><em>"Despite widespread criticism from environmental groups and concerns raised by local communities about potential ecological damage, the government has approved the construction of the controversial pipeline project, arguing that it will create jobs and boost economic growth."</em><br><span style="color: #0284c7; font-size: 0.9rem;">→ Condensez en environ 15-20 mots</span></li>
+                            </ol>
+                        </div>
+                        <textarea id="reformC" placeholder="Condensez ces deux passages..." style="min-height: 100px;"></textarea>
+                        <div class="button-group">
+                            <button class="btn-secondary" onclick="showReformCorrection('reformCorrectionC')">✅ Voir les propositions</button>
+                        </div>
+                        <div id="reformCorrectionC" class="correction-panel">
+                            <div class="correction-title">✅ Propositions de condensation</div>
+                            <ol style="margin-left: 1.5rem;">
+                                <li style="margin: 1rem 0;"><strong>Passage 1 (18 mots) :</strong> "L'OMS souligne dans son rapport d'hier la nécessité urgente d'une action internationale contre la résistance antimicrobienne, menace croissante et mortelle."<br><em>✓ Idée principale conservée / ✓ Données chiffrées omises (détail) / ✓ Ton d'urgence préservé</em></li>
+                                <li style="margin: 1rem 0;"><strong>Passage 2 (17 mots) :</strong> "Malgré les critiques écologistes et citoyennes, le gouvernement a approuvé le pipeline controversé, invoquant des arguments économiques."<br><em>✓ Deux perspectives équilibrées / ✓ Pas de jugement ajouté / ✓ Essentiel du conflit préservé</em></li>
+                            </ol>
+                            <div class="success-box" style="margin-top: 1.5rem;">
+                                <strong>💡 Techniques utilisées :</strong>
+                                <ul>
+                                    <li>Élimination des relatives ("which could potentially...")</li>
+                                    <li>Nominalisation ("concerns raised" → "critiques")</li>
+                                    <li>Suppression des détails secondaires (noms précis, énumérations)</li>
+                                    <li>Maintien des deux perspectives dans le passage 2 (écologistes vs gouvernement)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">📄 Exercices complets de transposition</h3>
+
+                <!-- Exercice 1 -->
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-title">Exercice 1 : Climate Change and Youth Activism</span>
+                        <span class="exercise-level level-debutant">Débutant</span>
+                    </div>
+
+                    <div class="source-text">
+                        <div class="source-meta">
+                            <strong>Source:</strong> The Guardian (adapted) | <strong>Date:</strong> November 2024 | <strong>Type:</strong> Press article
+                            <span class="word-count">~180 mots</span>
+                        </div>
+                        <p><strong>Young People Lead the Charge on Climate Action</strong></p>
+                        <p>Young activists around the world are increasingly taking the lead in demanding urgent action on climate change. From Greta Thunberg's "Fridays for Future" movement to local school strikes, students are making their voices heard. They argue that their generation will face the worst consequences of inaction, including rising sea levels, extreme weather events, and ecosystem collapse.</p>
+                        
+                        <p>Recent surveys show that climate anxiety is particularly high among teenagers and young adults. Many feel betrayed by older generations who have failed to address the crisis adequately. Youth-led organizations are now pushing for concrete policy changes, such as investment in renewable energy, protection of natural habitats, and education reform to include climate science in school curricula.</p>
+                        
+                        <p>Despite facing criticism from some politicians and media outlets, these young activists remain determined. Their message is clear: the time for debate is over, and immediate action is essential to secure a livable planet for future generations.</p>
+                    </div>
+
+                    <p><strong>Consigne :</strong> Rédigez une transposition en français d'environ 60 mots (⅓ du texte source) en 3 paragraphes.</p>
+
+                    <textarea id="answer1" placeholder="Rédigez votre transposition ici..."></textarea>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="countWords('answer1')">📊 Compter les mots</button>
+                        <button class="btn-secondary" onclick="showCorrection('correction1')">✅ Voir la correction</button>
+                        <button class="btn-reset" onclick="resetAnswer('answer1', 'correction1')">🔄 Réinitialiser</button>
+                    </div>
+
+                    <div id="correction1" class="correction-panel">
+                        <div class="correction-title">✅ Proposition de correction</div>
+                        <p><strong>Introduction :</strong> Cet article du Guardian de novembre 2024 traite de l'engagement des jeunes dans la lutte contre le changement climatique.</p>
+                        
+                        <p><strong>Développement :</strong> Les jeunes activistes du monde entier réclament des mesures urgentes, affirmant qu'ils subiront les pires conséquences de l'inaction. Confrontés à une anxiété climatique élevée et se sentant trahis par les générations précédentes, ils exigent des politiques concrètes : énergies renouvelables, protection des habitats naturels et réforme éducative intégrant les sciences climatiques.</p>
+                        
+                        <p><strong>Conclusion :</strong> Malgré les critiques, ces jeunes restent déterminés à obtenir des actions immédiates pour garantir un avenir viable.</p>
+                        
+                        <p><strong>Nombre de mots :</strong> ~65 mots</p>
+                        
+                        <div class="info-box" style="margin-top: 1.5rem;">
+                            <strong>Points clés de cette correction :</strong>
+                            <ul>
+                                <li>✅ Présentation complète dans l'introduction (nature, source, date, thème)</li>
+                                <li>✅ Reformulation naturelle sans traduction littérale</li>
+                                <li>✅ Hiérarchisation claire : idées principales conservées, exemples omis</li>
+                                <li>✅ Connecteurs logiques ("affirmant", "confrontés à", "malgré")</li>
+                                <li>✅ Conclusion synthétique reprenant le ton du texte</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercice 2 -->
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-title">Exercice 2 : Social Media and Mental Health</span>
+                        <span class="exercise-level level-intermediaire">Intermédiaire</span>
+                    </div>
+
+                    <div class="source-text">
+                        <div class="source-meta">
+                            <strong>Source:</strong> The New York Times (adapted) | <strong>Date:</strong> December 2024 | <strong>Type:</strong> Press article
+                            <span class="word-count">~220 mots</span>
+                        </div>
+                        <p><strong>The Hidden Cost of Social Media: A Growing Mental Health Crisis</strong></p>
+                        <p>Mental health professionals are increasingly concerned about the impact of social media on young people's psychological well-being. A recent study published in the Journal of Adolescent Health found that teenagers who spend more than three hours daily on social media platforms are twice as likely to report symptoms of depression and anxiety compared to those who spend less time online.</p>
+                        
+                        <p>The study, which followed 5,000 teenagers over two years, revealed particularly troubling patterns. The constant need for validation through likes and comments creates a cycle of dependency, while exposure to carefully curated content leads to unrealistic comparisons and feelings of inadequacy. Cyberbullying has also emerged as a significant concern, with one in five teenagers reporting experiences of online harassment.</p>
+                        
+                        <p>However, the relationship between social media and mental health is complex. Some researchers argue that these platforms can provide valuable social connections, especially for marginalized youth. The key, they suggest, lies not in completely avoiding social media, but in developing healthier usage patterns. Schools and parents are now being urged to promote digital literacy and help young people develop critical thinking skills about online content.</p>
+                        
+                        <p>Tech companies are also facing pressure to implement safeguards, including age verification systems and features that limit screen time. Yet critics argue these measures are insufficient and call for more comprehensive regulation to protect young users.</p>
+                    </div>
+
+                    <p><strong>Consigne :</strong> Rédigez une transposition en français d'environ 75 mots (⅓ du texte source) en 3 paragraphes.</p>
+
+                    <textarea id="answer2" placeholder="Rédigez votre transposition ici..."></textarea>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="countWords('answer2')">📊 Compter les mots</button>
+                        <button class="btn-secondary" onclick="showCorrection('correction2')">✅ Voir la correction</button>
+                        <button class="btn-reset" onclick="resetAnswer('answer2', 'correction2')">🔄 Réinitialiser</button>
+                    </div>
+
+                    <div id="correction2" class="correction-panel">
+                        <div class="correction-title">✅ Proposition de correction</div>
+                        <p><strong>Introduction :</strong> Cet article du New York Times paru en décembre 2024 examine les conséquences des réseaux sociaux sur la santé mentale des jeunes.</p>
+                        
+                        <p><strong>Développement :</strong> Une étude récente révèle que les adolescents passant plus de trois heures quotidiennes sur ces plateformes présentent deux fois plus de risques de dépression et d'anxiété. La quête permanente de validation et les comparaisons avec des contenus idéalisés engendrent un sentiment d'insuffisance, tandis que le cyberharcèlement touche un jeune sur cinq. Néanmoins, certains chercheurs soulignent les aspects positifs de ces plateformes pour les connexions sociales. La solution résiderait dans un usage modéré et une alphabétisation numérique accrue.</p>
+                        
+                        <p><strong>Conclusion :</strong> Face à cette problématique complexe, les entreprises technologiques subissent des pressions pour mieux protéger les jeunes utilisateurs.</p>
+                        
+                        <p><strong>Nombre de mots :</strong> ~78 mots</p>
+                        
+                        <div class="info-box" style="margin-top: 1.5rem;">
+                            <strong>Points clés de cette correction :</strong>
+                            <ul>
+                                <li>✅ Nuances respectées (aspect négatif ET positif mentionnés)</li>
+                                <li>✅ Données chiffrées condensées intelligemment</li>
+                                <li>✅ Vocabulaire précis et varié ("quête", "engendrent", "résiderait")</li>
+                                <li>✅ Transition efficace avec "néanmoins"</li>
+                                <li>✅ Ton objectif maintenu tout au long</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercice 3 -->
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-title">Exercice 3 : The Future of Work</span>
+                        <span class="exercise-level level-avance">Avancé</span>
+                    </div>
+
+                    <div class="source-text">
+                        <div class="source-meta">
+                            <strong>Source:</strong> The Economist (adapted) | <strong>Date:</strong> October 2024 | <strong>Type:</strong> Editorial
+                            <span class="word-count">~265 mots</span>
+                        </div>
+                        <p><strong>Rethinking Work in the Age of AI</strong></p>
+                        <p>The rapid advancement of artificial intelligence is fundamentally reshaping the employment landscape, challenging long-held assumptions about the nature of work itself. While previous technological revolutions primarily automated manual labor, AI is increasingly capable of performing cognitive tasks once considered the exclusive domain of human intelligence. This shift raises profound questions about the future of employment, education, and economic equality.</p>
+                        
+                        <p>The impact varies significantly across sectors. Routine white-collar jobs—from data entry to basic financial analysis—face the highest risk of automation. Meanwhile, roles requiring creativity, emotional intelligence, or complex problem-solving remain largely secure, at least for now. Paradoxically, some traditionally low-paid service jobs, such as nursing or teaching, are proving more resistant to automation than higher-paid professional positions.</p>
+                        
+                        <p>This transformation demands urgent policy responses. Governments must invest heavily in reskilling programs to help workers transition to new roles. Educational institutions need to shift focus from rote learning to fostering adaptability, critical thinking, and uniquely human skills. Some economists advocate for universal basic income as a safety net, though critics argue this could discourage workforce participation.</p>
+                        
+                        <p>The business community is divided. Some leaders embrace AI as an opportunity to boost productivity and create new industries, while others warn of social instability if the benefits are not widely shared. The challenge lies not in resisting technological change—an impossible task—but in ensuring the transition is managed equitably.</p>
+                        
+                        <p>Ultimately, the question is not whether AI will transform work, but how we can harness this transformation to build a more prosperous and inclusive society. The decisions made today will determine whether AI becomes a tool for widespread advancement or a source of deepening inequality.</p>
+                    </div>
+
+                    <p><strong>Consigne :</strong> Rédigez une transposition en français d'environ 90 mots (⅓ du texte source) en 3 paragraphes.</p>
+
+                    <textarea id="answer3" placeholder="Rédigez votre transposition ici..."></textarea>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="countWords('answer3')">📊 Compter les mots</button>
+                        <button class="btn-secondary" onclick="showCorrection('correction3')">✅ Voir la correction</button>
+                        <button class="btn-reset" onclick="resetAnswer('answer3', 'correction3')">🔄 Réinitialiser</button>
+                    </div>
+
+                    <div id="correction3" class="correction-panel">
+                        <div class="correction-title">✅ Proposition de correction</div>
+                        <p><strong>Introduction :</strong> Cet éditorial de The Economist d'octobre 2024 analyse l'impact de l'intelligence artificielle sur l'avenir du travail et soulève des interrogations fondamentales sur l'emploi, l'éducation et l'égalité économique.</p>
+                        
+                        <p><strong>Développement :</strong> Contrairement aux révolutions technologiques précédentes qui automatisaient le travail manuel, l'IA s'attaque désormais aux tâches cognitives. Les emplois administratifs routiniers sont particulièrement menacés, tandis que les postes exigeant créativité ou intelligence émotionnelle demeurent relativement protégés. Face à cette mutation, les gouvernements doivent investir massivement dans la reconversion professionnelle et les institutions éducatives privilégier l'adaptabilité plutôt que l'apprentissage par cœur. Le monde économique est divisé entre opportunistes et inquiets quant aux risques d'instabilité sociale.</p>
+                        
+                        <p><strong>Conclusion :</strong> L'auteur insiste sur la nécessité de gérer cette transformation de manière équitable pour éviter qu'elle ne creuse les inégalités.</p>
+                        
+                        <p><strong>Nombre de mots :</strong> ~93 mots</p>
+                        
+                        <div class="info-box" style="margin-top: 1.5rem;">
+                            <strong>Points clés de cette correction :</strong>
+                            <ul>
+                                <li>✅ Complexité du texte maîtrisée avec clarté</li>
+                                <li>✅ Synthèse des multiples dimensions (impact sectoriel, réponses politiques, débat économique)</li>
+                                <li>✅ Vocabulaire sophistiqué adapté au registre éditorial ("mutation", "opportunistes")</li>
+                                <li>✅ Structure argumentative du texte source respectée</li>
+                                <li>✅ Position de l'auteur clairement identifiée en conclusion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercice 4 -->
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-title">Exercice 4 : Food Waste and Sustainability</span>
+                        <span class="exercise-level level-intermediaire">Intermédiaire</span>
+                    </div>
+
+                    <div class="source-text">
+                        <div class="source-meta">
+                            <strong>Source:</strong> BBC News (adapted) | <strong>Date:</strong> November 2024 | <strong>Type:</strong> Press article
+                            <span class="word-count">~195 mots</span>
+                        </div>
+                        <p><strong>Tackling the Global Food Waste Crisis</strong></p>
+                        <p>Approximately one-third of all food produced globally is wasted each year, contributing significantly to greenhouse gas emissions and representing a staggering economic loss. In developed countries, most waste occurs at the consumer level, with households throwing away perfectly edible food due to confusion over expiration dates or poor meal planning. In developing nations, the problem manifests differently, with inadequate storage and transportation infrastructure leading to spoilage before food reaches consumers.</p>
+                        
+                        <p>Several innovative solutions are emerging to combat this crisis. Mobile apps now connect restaurants and supermarkets with consumers, offering surplus food at reduced prices. Some cities have introduced mandatory food waste recycling programs, converting organic waste into compost or biogas. France has gone further, becoming the first country to ban supermarkets from throwing away unsold food, requiring them instead to donate it to charities or food banks.</p>
+                        
+                        <p>Environmental experts emphasize that reducing food waste is one of the most effective ways individuals can combat climate change. Simple actions like planning meals, understanding date labels, and proper food storage can make a significant difference. As awareness grows, many consumers are changing their habits, but systemic change requires coordinated efforts from governments, businesses, and individuals alike.</p>
+                    </div>
+
+                    <p><strong>Consigne :</strong> Rédigez une transposition en français d'environ 65 mots (⅓ du texte source) en 3 paragraphes.</p>
+
+                    <textarea id="answer4" placeholder="Rédigez votre transposition ici..."></textarea>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="countWords('answer4')">📊 Compter les mots</button>
+                        <button class="btn-secondary" onclick="showCorrection('correction4')">✅ Voir la correction</button>
+                        <button class="btn-reset" onclick="resetAnswer('answer4', 'correction4')">🔄 Réinitialiser</button>
+                    </div>
+
+                    <div id="correction4" class="correction-panel">
+                        <div class="correction-title">✅ Proposition de correction</div>
+                        <p><strong>Introduction :</strong> Cet article de la BBC de novembre 2024 aborde la problématique mondiale du gaspillage alimentaire, responsable d'importantes émissions de gaz à effet de serre.</p>
+                        
+                        <p><strong>Développement :</strong> Un tiers de la production alimentaire mondiale est gaspillé annuellement. Dans les pays développés, les consommateurs jettent de la nourriture comestible par méconnaissance des dates de péremption, tandis que dans les pays en développement, les infrastructures défaillantes causent la détérioration des denrées. Des solutions innovantes émergent : applications mobiles redistribuant les surplus, programmes de recyclage obligatoires, et lois comme en France interdisant aux supermarchés de détruire les invendus.</p>
+                        
+                        <p><strong>Conclusion :</strong> Les experts affirment que réduire ce gaspillage constitue un levier majeur pour lutter contre le changement climatique, nécessitant l'action coordonnée de tous les acteurs.</p>
+                        
+                        <p><strong>Nombre de mots :</strong> ~68 mots</p>
+                    </div>
+                </div>
+
+
+                <h3 style="margin-top: 4rem; text-align: center; color: #7c3aed; font-size: 2rem;">🚀 Pour aller plus loin</h3>
+                <p style="text-align: center; color: #6b21a8; font-size: 1.1rem; margin-bottom: 3rem;">Exercices linguistiques autonomes avec supports d'entraînement intégrés</p>
+
+                <div style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border-radius: 20px; padding: 3rem; border: 3px solid #a855f7;">
+                    
+                    <div class="linguistic-exercises">
+                        <!-- Exercice 1: Lecture analytique -->
+                        <div class="ling-card">
+                            <div class="ling-icon">📰</div>
+                            <h4>Lecture analytique quotidienne</h4>
+                            <p>Lisez un court article de presse anglophone et :</p>
+                            <ul>
+                                <li>Surlignez 5 expressions idiomatiques</li>
+                                <li>Trouvez 3 façons différentes de les reformuler en français</li>
+                                <li>Identifiez le registre de langue</li>
+                            </ul>
+                            
+                            <div class="training-box">
+                                <strong>📝 Support d'entraînement :</strong>
+                                <div class="training-content">
+                                    <p style="font-style: italic; color: #1e40af; margin: 0.8rem 0;">"The government's <u>crackdown on</u> illegal migration has <u>sparked fierce debate</u>. Critics argue the measures <u>go too far</u>, while supporters claim they are <u>long overdue</u>. The policy has <u>sent shockwaves</u> through immigrant communities."</p>
+                                </div>
+                                <button class="btn-secondary" onclick="showTraining('trainingA1')" style="margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 0.9rem;">✅ Voir les suggestions</button>
+                                <div id="trainingA1" class="correction-panel">
+                                    <strong>Suggestions de reformulation :</strong>
+                                    <ul style="margin-top: 0.8rem;">
+                                        <li><strong>"crackdown on"</strong> → répression de / durcissement contre / mesures fermes contre</li>
+                                        <li><strong>"sparked fierce debate"</strong> → suscité un vif débat / déclenché une polémique / provoqué des controverses</li>
+                                        <li><strong>"go too far"</strong> → vont trop loin / sont excessives / dépassent les bornes</li>
+                                        <li><strong>"long overdue"</strong> → attendues depuis longtemps / nécessaires depuis longtemps / trop tardives</li>
+                                        <li><strong>"sent shockwaves"</strong> → créé une onde de choc / semé l'inquiétude / provoqué un bouleversement</li>
+                                    </ul>
+                                    <p style="margin-top: 1rem; color: #7c3aed;"><strong>Registre :</strong> Journalistique avec expressions idiomatiques typiques de la presse anglophone</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exercice 2: Condensation -->
+                        <div class="ling-card">
+                            <div class="ling-icon">✍️</div>
+                            <h4>Exercice de condensation progressive</h4>
+                            <p>Réduisez progressivement un paragraphe :</p>
+                            <ul>
+                                <li><strong>Étape 1 :</strong> 70 mots (éliminer les détails)</li>
+                                <li><strong>Étape 2 :</strong> 50 mots (condenser les phrases)</li>
+                                <li><strong>Étape 3 :</strong> 30 mots (l'essence du texte)</li>
+                            </ul>
+                            
+                            <div class="training-box">
+                                <strong>📝 Support d'entraînement (98 mots) :</strong>
+                                <div class="training-content">
+                                    <p style="font-style: italic; color: #1e40af; margin: 0.8rem 0;">"Researchers at Stanford University have conducted a comprehensive five-year study involving over 10,000 participants from diverse backgrounds. The findings, published in the prestigious journal Nature, reveal that regular physical exercise significantly reduces the risk of cognitive decline in older adults. The study found that participants who engaged in moderate exercise for at least 150 minutes per week showed a 40% lower risk of developing dementia compared to those who were sedentary. Scientists attribute these benefits to improved blood flow to the brain and the release of protective proteins during physical activity."</p>
+                                </div>
+                                <button class="btn-secondary" onclick="showTraining('trainingA2')" style="margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 0.9rem;">✅ Voir les propositions</button>
+                                <div id="trainingA2" class="correction-panel">
+                                    <strong>Propositions de condensation :</strong>
+                                    <div style="margin-top: 1rem; padding: 1rem; background: #eff6ff; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                                        <p><strong>70 mots :</strong> Une étude de Stanford sur cinq ans portant sur 10 000 personnes révèle que l'exercice régulier réduit significativement le risque de déclin cognitif. Les participants pratiquant 150 minutes d'activité modérée hebdomadaire présentaient 40% moins de risques de démence que les personnes sédentaires. Ces bienfaits s'expliqueraient par une meilleure circulation sanguine cérébrale et la libération de protéines protectrices.</p>
+                                    </div>
+                                    <div style="margin-top: 1rem; padding: 1rem; background: #fef3c7; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                                        <p><strong>50 mots :</strong> Une vaste étude de Stanford démontre que l'exercice physique régulier (150 min/semaine) réduit de 40% le risque de démence chez les seniors par rapport aux personnes sédentaires. Cette protection résulterait d'une amélioration de l'irrigation cérébrale et de la production de protéines bénéfiques.</p>
+                                    </div>
+                                    <div style="margin-top: 1rem; padding: 1rem; background: #dcfce7; border-radius: 8px; border-left: 4px solid #16a34a;">
+                                        <p><strong>30 mots :</strong> L'exercice physique régulier diminue de 40% les risques de démence selon une étude de Stanford, grâce à une meilleure circulation sanguine cérébrale et à des protéines protectrices.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exercice 3: Connecteurs logiques -->
+                        <div class="ling-card">
+                            <div class="ling-icon">🎯</div>
+                            <h4>Chasse aux connecteurs logiques</h4>
+                            <p>Créez un répertoire personnel classé par fonction :</p>
+                            <ul>
+                                <li>Opposition : however, nevertheless, whereas...</li>
+                                <li>Addition : moreover, furthermore, besides...</li>
+                                <li>Conséquence : thus, therefore, hence...</li>
+                            </ul>
+                            
+                            <div class="training-box">
+                                <strong>📝 Support d'entraînement : Complétez avec le bon connecteur</strong>
+                                <div class="training-content">
+                                    <p style="margin: 0.8rem 0;"><strong>Phrases à compléter en français :</strong></p>
+                                    <ol style="margin-left: 1.5rem; color: var(--text-dark);">
+                                        <li>Le gouvernement a promis des réformes. ________, les mesures restent floues.</li>
+                                        <li>Les énergies renouvelables progressent. ________, les investissements doivent augmenter.</li>
+                                        <li>Les jeunes manifestent pour le climat. ________, les politiques tardent à agir.</li>
+                                        <li>L'inflation diminue. ________, les prix restent élevés.</li>
+                                    </ol>
+                                </div>
+                                <button class="btn-secondary" onclick="showTraining('trainingA3')" style="margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 0.9rem;">✅ Voir les corrections</button>
+                                <div id="trainingA3" class="correction-panel">
+                                    <strong>Corrections et alternatives :</strong>
+                                    <ol style="margin-top: 0.8rem; margin-left: 1.5rem;">
+                                        <li><strong>Néanmoins / Toutefois / Cependant</strong> (opposition/concession)</li>
+                                        <li><strong>Néanmoins / Toutefois / Cependant</strong> (concession - il faut aller plus loin)</li>
+                                        <li><strong>Or / Pourtant / Cependant</strong> (opposition marquée)</li>
+                                        <li><strong>Néanmoins / Cependant / Toutefois</strong> (concession)</li>
+                                    </ol>
+                                    <div style="margin-top: 1.5rem; padding: 1rem; background: #fef3c7; border-radius: 8px;">
+                                        <strong>💡 Nuances :</strong>
+                                        <ul style="margin-top: 0.5rem;">
+                                            <li><strong>Néanmoins</strong> : plus formel, marque une forte opposition</li>
+                                            <li><strong>Cependant</strong> : neutre, passe-partout</li>
+                                            <li><strong>Toutefois</strong> : légèrement plus soutenu</li>
+                                            <li><strong>Or</strong> : introduit un élément nouveau qui contredit</li>
+                                            <li><strong>Pourtant</strong> : souligne la contradiction</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exercice 4: Reformulation -->
+                        <div class="ling-card">
+                            <div class="ling-icon">🔄</div>
+                            <h4>Reformulation selon le registre</h4>
+                            <p>Reformulez une phrase de 3 façons :</p>
+                            <ul>
+                                <li><strong>Version 1 :</strong> Registre soutenu</li>
+                                <li><strong>Version 2 :</strong> Registre courant</li>
+                                <li><strong>Version 3 :</strong> Maximum de concision</li>
+                            </ul>
+                            
+                            <div class="training-box">
+                                <strong>📝 Support d'entraînement :</strong>
+                                <div class="training-content">
+                                    <p style="margin: 0.8rem 0;"><strong>Phrases à reformuler :</strong></p>
+                                    <ol style="margin-left: 1.5rem; color: var(--text-dark); font-style: italic;">
+                                        <li>"Rising sea levels pose a serious threat to coastal communities."</li>
+                                        <li>"The company has implemented strict cost-cutting measures."</li>
+                                        <li>"Experts warn that the situation could deteriorate rapidly."</li>
+                                    </ol>
+                                </div>
+                                <button class="btn-secondary" onclick="showTraining('trainingA4')" style="margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 0.9rem;">✅ Voir les propositions</button>
+                                <div id="trainingA4" class="correction-panel">
+                                    <strong>Propositions de reformulation :</strong>
+                                    <div style="margin-top: 1rem;">
+                                        <div style="padding: 1rem; background: #fef2f2; border-left: 4px solid #dc2626; margin: 1rem 0; border-radius: 4px;">
+                                            <strong>Phrase 1 :</strong>
+                                            <ul style="margin-top: 0.5rem;">
+                                                <li><strong>Soutenu :</strong> L'élévation du niveau des mers constitue une menace grave pour les populations littorales.</li>
+                                                <li><strong>Courant :</strong> La montée des eaux menace sérieusement les communautés côtières.</li>
+                                                <li><strong>Concis :</strong> Montée des eaux : danger pour le littoral.</li>
+                                            </ul>
+                                        </div>
+                                        <div style="padding: 1rem; background: #fff7ed; border-left: 4px solid #ea580c; margin: 1rem 0; border-radius: 4px;">
+                                            <strong>Phrase 2 :</strong>
+                                            <ul style="margin-top: 0.5rem;">
+                                                <li><strong>Soutenu :</strong> L'entreprise a mis en œuvre des mesures d'austérité rigoureuses.</li>
+                                                <li><strong>Courant :</strong> La société a adopté des mesures strictes de réduction des coûts.</li>
+                                                <li><strong>Concis :</strong> Plan d'austérité de l'entreprise.</li>
+                                            </ul>
+                                        </div>
+                                        <div style="padding: 1rem; background: #f0fdf4; border-left: 4px solid #16a34a; margin: 1rem 0; border-radius: 4px;">
+                                            <strong>Phrase 3 :</strong>
+                                            <ul style="margin-top: 0.5rem;">
+                                                <li><strong>Soutenu :</strong> Les experts redoutent une détérioration rapide de la situation.</li>
+                                                <li><strong>Courant :</strong> Les spécialistes alertent sur un risque d'aggravation rapide.</li>
+                                                <li><strong>Concis :</strong> Risque de dégradation rapide (experts).</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exercice 5: Résumé oral -->
+                        <div class="ling-card">
+                            <div class="ling-icon">🎤</div>
+                            <h4>Résumé oral chronométré</h4>
+                            <p>Entraînez-vous à résumer oralement :</p>
+                            <ul>
+                                <li>Lisez un article</li>
+                                <li>Résumez-le en 60 secondes</li>
+                                <li>Enregistrez-vous</li>
+                                <li>Auto-évaluez votre performance</li>
+                            </ul>
+                            
+                            <div class="training-box">
+                                <strong>📝 Grille d'auto-évaluation :</strong>
+                                <div class="training-content" style="margin-top: 1rem;">
+                                    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                                        <tr style="background: #f8fafc;">
+                                            <th style="padding: 0.8rem; text-align: left; border: 1px solid #e5e7eb;">Critère</th>
+                                            <th style="padding: 0.8rem; text-align: center; border: 1px solid #e5e7eb; width: 80px;">✓</th>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb;">J'ai mentionné la source et le thème</td>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb; text-align: center;">☐</td>
+                                        </tr>
+                                        <tr style="background: #f8fafc;">
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb;">J'ai identifié 2-3 idées principales</td>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb; text-align: center;">☐</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb;">J'ai utilisé des connecteurs logiques</td>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb; text-align: center;">☐</td>
+                                        </tr>
+                                        <tr style="background: #f8fafc;">
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb;">Mon débit était régulier (pas trop d'hésitations)</td>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb; text-align: center;">☐</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb;">J'ai évité les répétitions</td>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb; text-align: center;">☐</td>
+                                        </tr>
+                                        <tr style="background: #f8fafc;">
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb;">J'ai respecté le timing (60 sec ±10)</td>
+                                            <td style="padding: 0.8rem; border: 1px solid #e5e7eb; text-align: center;">☐</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="ling-tip" style="margin-top: 1rem;">
+                                    <strong>🎯 Objectif :</strong> Cochez au moins 4/6 cases. Recommencez l'exercice jusqu'à maîtriser tous les critères !
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exercice 6: Analyse comparative -->
+                        <div class="ling-card">
+                            <div class="ling-icon">📊</div>
+                            <h4>Analyse comparative de sources</h4>
+                            <p>Comparez deux articles sur le même sujet :</p>
+                            <ul>
+                                <li>Points communs</li>
+                                <li>Perspectives différentes</li>
+                                <li>Vocabulaire utilisé</li>
+                                <li>Synthèse en 80 mots</li>
+                            </ul>
+                            
+                            <div class="training-box">
+                                <strong>📝 Guide méthodologique :</strong>
+                                <div class="training-content" style="margin-top: 1rem;">
+                                    <div style="padding: 1rem; background: #eff6ff; border-radius: 8px; margin: 0.8rem 0;">
+                                        <strong>📋 Étape 1 : Tableau comparatif</strong>
+                                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Créez un tableau avec 3 colonnes : Source 1 | Commun | Source 2</p>
+                                    </div>
+                                    <div style="padding: 1rem; background: #fef3c7; border-radius: 8px; margin: 0.8rem 0;">
+                                        <strong>🔍 Étape 2 : Analyse du vocabulaire</strong>
+                                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Notez les mots différents pour décrire le même événement. Ex: "crisis" vs "challenge", "protesters" vs "demonstrators"</p>
+                                    </div>
+                                    <div style="padding: 1rem; background: #dcfce7; border-radius: 8px; margin: 0.8rem 0;">
+                                        <strong>✍️ Étape 3 : Synthèse équilibrée</strong>
+                                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Mentionnez : "Alors que [Source 1] insiste sur X, [Source 2] met l'accent sur Y. Les deux s'accordent néanmoins sur Z."</p>
+                                    </div>
+                                </div>
+                                <div class="ling-example" style="margin-top: 1rem;">
+                                    <strong>Exemple de formulation :</strong>
+                                    <p style="margin-top: 0.5rem;">"Si le Guardian décrit la mesure comme 'controversée' en soulignant les critiques des ONG, la BBC adopte un ton plus neutre en parlant de 'nouvelle politique' et cite également le gouvernement. Les deux sources s'accordent toutefois sur l'impact attendu sur les flux migratoires."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progression-tracker" style="margin-top: 3rem;">
+                        <h4>📈 Suivi de progression suggéré</h4>
+                        <div class="progression-grid">
+                            <div class="prog-item">
+                                <div class="prog-frequency">2-3×/semaine</div>
+                                <div class="prog-activity">Lecture analytique</div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-frequency">1×/semaine</div>
+                                <div class="prog-activity">Condensation écrite</div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-frequency">Quotidien</div>
+                                <div class="prog-activity">Connecteurs logiques</div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-frequency">2×/semaine</div>
+                                <div class="prog-activity">Reformulation variée</div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-frequency">1×/semaine</div>
+                                <div class="prog-activity">Résumé oral</div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-frequency">1×/2 semaines</div>
+                                <div class="prog-activity">Analyse comparative</div>
+                            </div>
+                        </div>
+                        <p class="progression-note">💪 <strong>Astuce :</strong> Tenez un cahier d'entraînement pour suivre vos progrès et noter vos difficultés récurrentes.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Navigation active
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Compteur de mots
+        function countWords(textareaId) {
+            const textarea = document.getElementById(textareaId);
+            const text = textarea.value.trim();
+            
+            if (!text) {
+                alert('⚠️ Veuillez d\'abord rédiger votre transposition !');
+                return;
+            }
+            
+            const wordCount = text.split(/\s+/).filter(word => word.length > 0).length;
+            const charCount = text.length;
+            
+            alert(`📊 Statistiques de votre transposition :\n\n` +
+                  `• Nombre de mots : ${wordCount}\n` +
+                  `• Nombre de caractères : ${charCount}\n\n` +
+                  `Continuez ainsi ! 💪`);
+        }
+
+        // Afficher la correction de reformulation (avec validation)
+        function showReformCorrection(correctionId) {
+            // Trouver le textarea associé
+            const exerciseCard = document.getElementById(correctionId).closest('.exercise-card');
+            const textarea = exerciseCard.querySelector('textarea');
+            
+            // Vérifier que l'élève a écrit quelque chose
+            if (!textarea.value.trim()) {
+                alert('✍️ Vous devez d\'abord proposer vos reformulations avant de consulter les corrections !\n\nC\'est en pratiquant que vous progresserez. Essayez d\'abord ! 💪');
+                textarea.focus();
+                return;
+            }
+            
+            const correction = document.getElementById(correctionId);
+            correction.classList.toggle('show');
+            
+            // Scroll vers la correction
+            if (correction.classList.contains('show')) {
+                setTimeout(() => {
+                    correction.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+
+        // Afficher les corrections des exercices "Pour aller plus loin"
+        function showTraining(trainingId) {
+            const training = document.getElementById(trainingId);
+            training.classList.toggle('show');
+            
+            // Scroll vers la correction
+            if (training.classList.contains('show')) {
+                setTimeout(() => {
+                    training.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+        // Afficher la correction
+        function showCorrection(correctionId) {
+            // Trouver le textarea associé
+            const exerciseCard = document.getElementById(correctionId).closest('.exercise-card');
+            const textarea = exerciseCard.querySelector('textarea');
+            
+            // Vérifier que l'élève a écrit quelque chose
+            if (!textarea.value.trim()) {
+                alert('✍️ Vous devez d\'abord rédiger votre transposition avant de consulter la correction !\n\nCet exercice est conçu pour vous entraîner. Prenez le temps d\'écrire votre propre version. 💪');
+                textarea.focus();
+                return;
+            }
+            
+            const correction = document.getElementById(correctionId);
+            correction.classList.toggle('show');
+            
+            // Scroll vers la correction
+            if (correction.classList.contains('show')) {
+                setTimeout(() => {
+                    correction.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        // Réinitialiser
+        function resetAnswer(textareaId, correctionId) {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir effacer votre réponse ?')) {
+                document.getElementById(textareaId).value = '';
+                document.getElementById(correctionId).classList.remove('show');
+            }
+        }
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.exercise-card, .info-box, .warning-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-in-out';
+            observer.observe(el);
+        });
+
+        // Message de bienvenue
+        console.log('%c🎯 Bienvenue dans l\'espace d\'entraînement AMC !', 
+                    'color: #1a4d6d; font-size: 18px; font-weight: bold;');
+        console.log('%cCette ressource a été conçue pour vous aider à maîtriser l\'exercice de transposition.', 
+                    'color: #5a5a5a; font-size: 14px;');
+    </script>
+</body>
+</html>
